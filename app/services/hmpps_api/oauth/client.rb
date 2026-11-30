@@ -6,6 +6,13 @@ module HmppsApi
       def initialize(host)
         @host = host
         @connection = Faraday.new do |faraday|
+          faraday.options.open_timeout = Rails.configuration.hmpps_api_open_timeout_seconds
+          faraday.options.timeout = Rails.configuration.hmpps_api_timeout_seconds
+
+          faraday.request :authorization, :basic,
+                          Rails.configuration.nomis_oauth_client_id,
+                          Rails.configuration.nomis_oauth_client_secret
+
           faraday.response :raise_error
         end
       end
@@ -27,15 +34,9 @@ module HmppsApi
         response = @connection.send(method) do |req|
           url = URI.join(@host, route).to_s
           req.url(url)
-          req.headers["Authorization"] = authorisation
         end
 
         parse ? JSON.parse(response.body) : response.body
-      end
-
-      def authorisation
-        credentials = "#{Rails.configuration.nomis_oauth_client_id}:#{Rails.configuration.nomis_oauth_client_secret}"
-        "Basic #{Base64.urlsafe_encode64(credentials)}"
       end
     end
   end

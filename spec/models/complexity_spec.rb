@@ -100,12 +100,12 @@ RSpec.describe Complexity, type: :model do
       create(:complexity,            offender_no: offender2, created_at: Time.zone.today - 2.days, notes: "2 current")
 
       # Offender 3 has one level, which is current
-      create(:complexity,            offender_no: offender3, created_at: Time.zone.today - 5.days, notes: "3 current")
+      create(:complexity, offender_no: offender3, created_at: Time.zone.today - 5.days, notes: "3 current")
 
       # Offender 4 has never had a level
 
       # Offender 5 has one level, which is current, but is not part of the lookup
-      create(:complexity,            offender_no: offender5, created_at: Time.zone.today - 5.days)
+      create(:complexity, offender_no: offender5, created_at: Time.zone.today - 5.days)
     end
 
     it "only returns offenders who have a Complexity level" do
