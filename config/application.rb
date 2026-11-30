@@ -40,6 +40,9 @@ module HmppsComplexityOfNeed
     # Always required
     config.nomis_oauth_host = ENV.fetch("NOMIS_OAUTH_HOST")&.strip
 
+    config.hmpps_api_open_timeout_seconds = ENV.fetch("HMPPS_API_OPEN_TIMEOUT_SECONDS", 5).to_i
+    config.hmpps_api_timeout_seconds = ENV.fetch("HMPPS_API_TIMEOUT_SECONDS", 30).to_i
+
     # Only required for tests
     config.nomis_oauth_client_id = ENV["NOMIS_OAUTH_CLIENT_ID"]&.strip
     config.nomis_oauth_client_secret = ENV["NOMIS_OAUTH_CLIENT_SECRET"]&.strip

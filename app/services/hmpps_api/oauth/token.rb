@@ -64,6 +64,9 @@ module HmppsApi
         # Cache calls to this resource – it doesn't change frequently
         Rails.cache.fetch("hmpps_auth_jwks_keys", expires_in: 24.hours) do
           client = Faraday.new(Rails.configuration.nomis_oauth_host) do |conn|
+            conn.options.open_timeout = Rails.configuration.hmpps_api_open_timeout_seconds
+            conn.options.timeout = Rails.configuration.hmpps_api_timeout_seconds
+
             # Raise errors for bad HTTP responses
             conn.response :raise_error
           end
